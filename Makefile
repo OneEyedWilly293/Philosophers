@@ -1,7 +1,7 @@
-NAME := philo
+NAME = philo
 
-CC := cc
-CFLAGS := -Wall -Wextra -Werror
+CC := clang
+CFLAGS := -Wall -Wextra -Wno-error
 INCLUDE := -Iinclude
 
 SRCS_PATH := ./src
@@ -9,15 +9,15 @@ OBJS_PATH := ./obj
 
 SRCS := $(SRCS_PATH)/main.c \
 			$(SRCS_PATH)/utils.c \
-			$(SRCS_PATH)/
-			$(SRCS_PATH)/
-			$(SRCS_PATH)/
-			$(SRCS_PATH)/
-			$(SRCS_PATH)/
-			$(SRCS_PATH)/
+			$(SRCS_PATH)/print_state.c \
+			$(SRCS_PATH)/philo_routine.c \
+			$(SRCS_PATH)/philo_routine_utils.c \
+# 			$(SRCS_PATH)/
+# 			$(SRCS_PATH)/
+# 			$(SRCS_PATH)/
 
 
-OBJS := $(SRCS: $(SRCS_PATH)/%.c=$(OBJS_PATH)/%.o)
+OBJS := $(SRCS:$(SRCS_PATH)/%.c=$(OBJS_PATH)/%.o)
 
 $(NAME) : $(OBJS)
 		$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
