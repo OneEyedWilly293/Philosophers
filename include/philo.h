@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:25:30 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/22 22:05:34 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:41:11 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,14 @@ void	print_died_philo(t_args *args);
 void	print_error(const char *msg);
 
 /* monitor */
-
+int		finish_if_all_eaten(t_philo *philos, t_args *args);
 
 /* cleanup */
-
+void	destroy_fork_mutexes(t_args *args, int fork_count);
+void	cleanup_on_philo_failure(t_args *args);
+void	cleanup_on_meal_failure(t_args *args, t_philo *philos, int meal_count);
+void	cleanup_on_thread_failure(t_args *args, t_philo *philos, int thread_count);
+void	cleanup_resources(t_args *args, t_philo *philos);
 
 
 #endif

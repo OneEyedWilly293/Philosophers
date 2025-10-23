@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:16:01 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/22 22:10:38 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:41:45 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,36 @@ static int	start_philo_threads(t_args *a, t_philo *ph, int i)
 			return (cleanup_on_thread_failure(a, ph, i), 0);
 		i++;
 	}
+	return (1);
 }
 
 /* monitor */
+static void	monitor_loop(t_philo *ph, t_args *a)
+{
+	int		i;
+	long	last;
+
+	while (1)
+	{
+		i = 0;
+		while (i < a->philo_num)
+		{
+			pthread_mutex_lock(&ph[i].meal_mutex);
+			last = ph[i].last_meal_time;
+			pthread_mutex_unlock(&ph[i].meal_mutex);
+			if (get_current_time() - last > a->time_to_die)
+			{
+				a->simulation_finished = 1;
+				a->died_philo = ph[i].id;
+				return ;
+			}
+			i++;
+		}
+		if (a->number_must_eat > 0 && finish_if_all_eaten(ph, a))
+			return ;
+		usleep(1000);
+	}
+}
 
 int	main(int argc, char **argv)
 {
