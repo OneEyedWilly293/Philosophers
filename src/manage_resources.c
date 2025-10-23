@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 22:26:56 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/23 22:42:49 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/23 22:47:04 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	destroy_fork_mutexes(t_args *args, int fork_count)
 void	cleanup_on_philo_failure(t_args *args)
 {
 	destroy_fork_mutexes(args, args->philo_num);
-	pthread_mutext_destroy(&args->print_mutex);
+	pthread_mutex_destroy(&args->print_mutex);
 	free(args->forks);
 	print_error("failed to allocation memory for philos");
 }
@@ -39,9 +39,9 @@ void	cleanup_on_meal_failure(t_args *a, t_philo *p, int meal_count)
 	i = 0;
 	while (i < a->philo_num)
 	{
-		pthread_mutext_destory(&a->forks[i]);
+		pthread_mutex_destroy(&a->forks[i]);
 		if (i < meal_count)
-			pthread_mutext_destory(&p[i].meal_mutex);
+			pthread_mutex_destroy(&p[i].meal_mutex);
 		i++;
 	}
 	free(p);
@@ -63,11 +63,11 @@ void	cleanup_on_thread_failure(t_args *a, t_philo *p, int started)
 	i = 0;
 	while (i < a->philo_num)
 	{
-		pthread_mutex_destory(&a->forks[i]);
-		pthread_mutex_destory(&p[i].meal_mutex);
+		pthread_mutex_destroy(&a->forks[i]);
+		pthread_mutex_destroy(&p[i].meal_mutex);
 		i++;
 	}
-	pthread_mutex_destory(&a->print_mutex);
+	pthread_mutex_destroy(&a->print_mutex);
 	free(a->forks);
 	free(p);
 	print_error("failed to create philos thread");
@@ -84,7 +84,7 @@ void	cleanup_resources(t_args *a, t_philo *p)
 		pthread_mutex_destroy(&p[i].meal_mutex);
 		i++;
 	}
-	pthread_mutex_destory(&a->print_mutex);
+	pthread_mutex_destroy(&a->print_mutex);
 	free(a->forks);
 	free(p);
 }

@@ -13,14 +13,14 @@ SRCS := $(SRCS_PATH)/main.c \
 			$(SRCS_PATH)/philo_routine.c \
 			$(SRCS_PATH)/philo_routine_utils.c \
 			$(SRCS_PATH)/monitor_philo.c \
-			$(SRCS_PATH)/manage_resources.c
+			$(SRCS_PATH)/manage_resources.c \
 
 
 
 OBJS := $(SRCS:$(SRCS_PATH)/%.c=$(OBJS_PATH)/%.o)
 
 $(NAME) : $(OBJS)
-		$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+		$(CC) $(CFLAGS) $(OBJS) -pthread -o $(NAME)
 
 $(OBJS_PATH)/%.o : $(SRCS_PATH)/%.c
 	@mkdir -p $(OBJS_PATH)
