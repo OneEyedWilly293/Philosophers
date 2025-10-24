@@ -1,6 +1,6 @@
 NAME = philo
 
-CC := clang
+CC := cc
 CFLAGS := -Wall -Wextra -Werror
 INCLUDE := -Iinclude
 
@@ -19,8 +19,9 @@ SRCS := $(SRCS_PATH)/main.c \
 
 OBJS := $(SRCS:$(SRCS_PATH)/%.c=$(OBJS_PATH)/%.o)
 
+#add -lpthread or -pthread if not on school pc
 $(NAME) : $(OBJS)
-		$(CC) $(CFLAGS) $(OBJS) -pthread -o $(NAME)
+		$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 $(OBJS_PATH)/%.o : $(SRCS_PATH)/%.c
 	@mkdir -p $(OBJS_PATH)

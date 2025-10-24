@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 22:26:56 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/23 22:47:04 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/24 22:48:54 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	destroy_fork_mutexes(t_args *args, int fork_count)
 	while (i < fork_count)
 	{
 		pthread_mutex_destroy(&args->forks[i]);
-		i++;
+		// i++;
 	}
 }
 
@@ -77,6 +77,12 @@ void	cleanup_resources(t_args *a, t_philo *p)
 {
 	int	i;
 
+	i = 0;
+	while (i < a->philo_num)
+	{
+		pthread_join(p[i].thread, NULL);
+		i++;
+	}
 	i = 0;
 	while (i < a->philo_num)
 	{

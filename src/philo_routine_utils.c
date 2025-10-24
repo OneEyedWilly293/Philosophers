@@ -6,24 +6,24 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:07 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/22 22:12:56 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/24 22:22:06 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-void	sleep_until(t_args *args, long target_ms)
+void	sleep_until(t_args *args, long target_time_ms)
 {
 	long	now;
 	long	wait_us;
 	long	slice;
 
 	now = get_current_time();
-	while (now < target_ms)
+	while (now < target_time_ms)
 	{
 		if (args->simulation_finished)
 			break ;
-		wait_us = (target_ms - now) * 1000;
+		wait_us = (target_time_ms - now) * 1000;
 		if (wait_us <= 0)
 			break ;
 		if (wait_us > 250)
@@ -50,7 +50,7 @@ void	eat(t_philo *philo)
 	pthread_mutex_lock(&philo->meal_mutex);
 	philo->last_meal_time = get_current_time();
 	philo->meals_eaten++;
-	pthread_mutex_lock(&philo->meal_mutex);
+	pthread_mutex_unlock(&philo->meal_mutex);
 	print_state(philo, "is eating");
 	sleep_until(philo->args, get_current_time() + philo->args->time_to_eat);
 }

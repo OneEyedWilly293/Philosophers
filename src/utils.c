@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 19:59:52 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/22 18:25:08 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/24 20:59:29 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ long	get_current_time(void)
 	struct	timeval	tv;
 
 	gettimeofday(&tv, NULL);
-	return (tv.tv_sec * 1000L + tv.tv_sec / 1000);
+	return (tv.tv_sec * 1000L + tv.tv_usec / 1000);
 }
 
 long	ft_atoi(const char *str)

@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:26 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/22 22:11:51 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/24 22:30:40 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,16 @@ static int	ft_itoa(int n, char *buf)
 
 void	print_died_philo(t_args *args)
 {
-	long	timestamp;
+	long	ts_ms;
 
 	usleep(1000);
-	if (args->all_eaten)
-		return ;
-	pthread_mutex_lock(&args->print_mutex);
-	timestamp = get_current_time() - args->start_time;
-	printf("%ld %d %s\n", timestamp, args->died_philo, "died");
-	pthread_mutex_unlock(&args->print_mutex);
+	// if (args->all_eaten)
+	// 	return ;
+	// pthread_mutex_lock(&args->print_mutex);
+	ts_ms = get_current_time() - args->start_time;
+	if (!args->all_eaten)
+		printf("%ld %d %s\n", ts_ms, args->died_philo, "died");
+	// pthread_mutex_unlock(&args->print_mutex);
 }
 
 void	print_state(t_philo *philo, const char *state)
@@ -64,27 +65,20 @@ void	print_state(t_philo *philo, const char *state)
 	int		len;
 	int		ts;
 
-	if (philo->args->simulation_finished)
-		return ;
-	pthread_mutex_lock(&philo->args->print_mutex);
-	if (philo->args->simulation_finished)
-	{
-		pthread_mutex_unlock(&philo->args->print_mutex);
-		return ;
-	}
 	pos = 0;
-	ts = (int)(get_current_time() - philo->args->start_time);
-	pos += ft_itoa(ts, buffer + pos);
-	buffer[pos++] = ' ';
-	pos += ft_itoa(philo->id, buffer + pos);
-	buffer[pos++] = ' ';
-	len = 0;
-	while (state[len])
+	if (!philo->args->simulation_finished)
 	{
-		buffer[pos++] = state[len];
-		len++;
+		pthread_mutex_lock(&philo->args->print_mutex);
+		ts = get_current_time() - philo->args->start_time;
+		pos += ft_itoa(ts, buffer + pos);
+		buffer[pos++] = ' ';
+		pos += ft_itoa(philo->id, buffer + pos);
+		buffer[pos++] = ' ';
+		len = 0;
+		while (state[len])
+			buffer[pos++] = state[len++];
+		buffer[pos++] = '\n';
+		write(STDOUT_FILENO, buffer, pos);;
+		pthread_mutex_unlock(&philo->args->print_mutex);
 	}
-	buffer[pos++] = '\n';
-	write(STDOUT_FILENO, buffer, pos);;
-	pthread_mutex_unlock(&philo->args->print_mutex);
 }
