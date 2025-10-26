@@ -6,12 +6,17 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:40:00 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/26 18:55:43 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 22:07:07 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/**
+ * @brief Safely read the last meal timestamp under the meal mutex.
+ * @param ph Philosopher whose last_meal_time is requested.
+ * @return The last_meal_time in milliseconds.
+ */
 static long	get_last_meal_time(t_philo *ph)
 {
 	long	val;
@@ -22,6 +27,11 @@ static long	get_last_meal_time(t_philo *ph)
 	return (val);
 }
 
+/**
+ * @brief Main loop for even-ID strategy with initial small stagger to reduce
+ * 		contention.
+ * @param ph Philosopher executing the routine.
+ */
 static void	handle_even(t_philo *ph)
 {
 	if (ph->id % 2 == 0)
@@ -36,6 +46,11 @@ static void	handle_even(t_philo *ph)
 	}
 }
 
+/**
+ * @brief Main loop for odd-ID strategy with adaptive micro-delays to smooth
+ * 		pacing.
+ * @param ph Philosopher executing the routine.
+ */
 static void	handle_odd(t_philo *ph)
 {
 	while (!ph->args->simulation_finished)
@@ -53,6 +68,12 @@ static void	handle_odd(t_philo *ph)
 	}
 }
 
+/**
+ * @brief Thread entry for a philosopher; chooses even/odd strategy by total
+ * 		count.
+ * @param ptr Opaque pointer to the philosopher.
+ * @return NULL on normal termination when simulation_finished becomes true.
+ */
 void	*t_philo_routine(void *ptr)
 {
 	t_philo	*ph;

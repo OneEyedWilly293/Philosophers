@@ -6,18 +6,27 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:26 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/26 19:18:18 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 22:09:21 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/**
+ * @brief Print a single-line error message.
+ * @param msg Null-terminated message to print.
+ */
 void	print_error(const char *msg)
 {
 	printf("%s\n", msg);
 }
 
-/* Small, allocation-free integer to string helper for logs [return]. */
+/**
+ * @brief Small, allocation-free integer-to-string helper for logs.
+ * @param n Non-negative integer to format.
+ * @param buf Destination buffer large enough for up to 32-bit int.
+ * @return Number of characters written to buf.
+ */
 static int	ft_itoa(int n, char *buf)
 {
 	int		len;
@@ -44,6 +53,10 @@ static int	ft_itoa(int n, char *buf)
 	return (len);
 }
 
+/**
+ * @brief Print the final death line once the monitor detects a death.
+ * @param args Global arguments containing time base and died_philo ID.
+ */
 void	print_died_philo(t_args *args)
 {
 	long	ts_ms;
@@ -54,6 +67,12 @@ void	print_died_philo(t_args *args)
 		printf("%ld %d %s\n", ts_ms, args->died_philo, "died");
 }
 
+/**
+ * @brief Print a timestamped state line in a single write under a print mutex.
+ * @param philo Philosopher whose state is printed.
+ * @param state Constant string like \"is eating\" or \"has taken a fork\".
+ * @note Skips printing after simulation_finished to avoid noisy tails.
+ */
 void	print_state(t_philo *philo, const char *state)
 {
 	char	buffer[64];

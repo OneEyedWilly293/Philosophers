@@ -6,12 +6,17 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:07 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/26 19:24:38 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 22:08:25 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/**
+ * @brief Sleep cooperatively until a target absolute time, with small slices.
+ * @param args Global flags to allow early exit when simulation finishes.
+ * @param target_time_ms Absolute time in milliseconds to stop sleeping.
+ */
 void	sleep_until(t_args *args, long target_time_ms)
 {
 	long	now;
@@ -35,7 +40,11 @@ void	sleep_until(t_args *args, long target_time_ms)
 	}
 }
 
-/* Left-then-right works because left/right pointers are assigned asymmetrically
+/**
+ * @brief Lock left then right fork and log each acquisition.
+ * @param philo Philosopher attempting to take forks.
+ * @note Left/right ordering is safe because pointers are assigned
+ * 		asymmetrically.
  */
 void	take_forks(t_philo *philo)
 {
@@ -45,7 +54,10 @@ void	take_forks(t_philo *philo)
 	print_state(philo, "has taken a fork");
 }
 
-/* Meal time and count are guarded to avoid data races with the monitor */
+/**
+ * @brief Record a meal under lock, print, and block for eating duration.
+ * @param philo Philosopher that is eating.
+ */
 void	eat(t_philo *philo)
 {
 	pthread_mutex_lock(&philo->meal_mutex);
@@ -56,12 +68,20 @@ void	eat(t_philo *philo)
 	sleep_until(philo->args, get_current_time() + philo->args->time_to_eat);
 }
 
+/**
+ * @brief Release right then left fork after eating.
+ * @param philo Philosopher releasing forks.
+ */
 void	put_forks(t_philo *philo)
 {
 	pthread_mutex_unlock(philo->right_fork);
 	pthread_mutex_unlock(philo->left_fork);
 }
 
+/**
+ * @brief Log sleeping state and block for the configured sleep duration.
+ * @param philo Philosopher going to sleep.
+ */
 void	sleep_philo(t_philo *philo)
 {
 	print_state(philo, "is sleeping");

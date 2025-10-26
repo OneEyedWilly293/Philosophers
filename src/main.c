@@ -6,12 +6,20 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:16:01 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/26 19:27:21 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 22:04:16 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
+/**
+ * @brief Initialize arguments and core mutexes from CLI inputs.
+ * @param a Global args to fill and own allocated forks/print mutex.
+ * @param argc CLI count used to detect optional meals argument.
+ * @param argv CLI vector to validate and parse.
+ * @param i Loop index seed, typically 0.
+ * @return 1 on success; 0 after printing an error and cleaning partial state.
+ */
 static int	init_args(t_args *a, int argc, char **argv, int i)
 {
 	if (!is_str_valid_number(argc, argv))
@@ -41,6 +49,13 @@ static int	init_args(t_args *a, int argc, char **argv, int i)
 	return (1);
 }
 
+/**
+ * @brief Allocate and initialize philosopher records and their meal mutexes.
+ * @param ph Output pointer to allocated philosopher array.
+ * @param args Global arguments for counts, forks, and timing.
+ * @param i Loop index seed, typically 0.
+ * @return 1 on success; 0 with cleanup on allocation/mutex failure.
+ */
 static int	init_philos(t_philo **ph, t_args *args, int i)
 {
 	*ph = (t_philo *)malloc(sizeof(t_philo) * args->philo_num);
@@ -69,6 +84,13 @@ static int	init_philos(t_philo **ph, t_args *args, int i)
 	return (1);
 }
 
+/**
+ * @brief Start philosopher threads with special handling for the single case.
+ * @param a Global arguments containing counts and start_time.
+ * @param ph Philosopher array to start.
+ * @param i Index used for creation loop, typically 0.
+ * @return 1 on success; 0 with cleanup when thread creation fails.
+ */
 static int	start_philo_threads(t_args *a, t_philo *ph, int i)
 {
 	a->start_time = get_current_time();
@@ -97,6 +119,11 @@ static int	start_philo_threads(t_args *a, t_philo *ph, int i)
 	return (1);
 }
 
+/**
+ * @brief Supervisory loop that detects deaths and completion then sets flags.
+ * @param ph Philosopher array to check under meal_mutex.
+ * @param a Global arguments with thresholds and flags.
+ */
 static void	monitor_loop(t_philo *ph, t_args *a)
 {
 	int		i;
@@ -124,6 +151,12 @@ static void	monitor_loop(t_philo *ph, t_args *a)
 	}
 }
 
+/**
+ * @brief Entry point: parse, init, launch, monitor, report death, and cleanup.
+ * @param argc CLI argument count[Command Line Interface].
+ * @param argv CLI arguments.
+ * @return EXIT_SUCCESS on normal termination; EXIT_FAILURE on early error.
+ */
 int	main(int argc, char **argv)
 {
 	t_args	args;

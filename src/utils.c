@@ -6,14 +6,17 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 19:59:52 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/26 19:24:55 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 21:58:16 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "philo.h"
 
-// gettimeofday(2)man
-/* return value:  Millisecond clock per subject timing/logging needs */
+/**
+ * @brief Get the current monotonic-like time in milliseconds for logs and
+ *		timing.
+ * @return Milliseconds since epoch truncated to ms using gettimeofday.
+ */
 long	get_current_time(void)
 {
 	struct timeval	tv;
@@ -22,6 +25,13 @@ long	get_current_time(void)
 	return (tv.tv_sec * 1000L + tv.tv_usec / 1000);
 }
 
+/**
+ * @brief Convert a numeric C-string to long with optional sign and range
+ * 		checks.
+ * @param str Input string, may start with spaces and a leading '+' or '-'.
+ * @return Parsed value on success; 0 if overflow/underflow or invalid pattern
+ * 		is detected.
+ */
 long	ft_atoi(const char *str)
 {
 	int		sign;
@@ -49,6 +59,14 @@ long	ft_atoi(const char *str)
 	return (num * sign);
 }
 
+/**
+ * @brief Validate that all CLI arguments are canonical non-empty unsigned
+ * 		integers.
+ * @param argc Argument count from main.
+ * @param argv Argument vector from main.
+ * @return 1 if every argument matches [+],[0-9]+ and is non-empty; otherwise 0
+ * 		 with error printed.
+ */
 int	is_str_valid_number(int argc, char **argv)
 {
 	int	i;
@@ -75,6 +93,15 @@ int	is_str_valid_number(int argc, char **argv)
 	return (1);
 }
 
+/**
+ * @brief Parse and store simulation arguments while enforcing INT bounds.
+ * @param a Output structure to receive parsed values.
+ * @param argc Argument count to detect optional meals parameter.
+ * @param argv Argument vector strings to parse.
+ * @param t Scratch accumulator used for parsing; ignored on call.
+ * @return 1 on success; 0 on invalid ranges or allocation failures with error
+ * 		 printed.
+ */
 int	check_overflow_and_save_args(t_args *a, int argc, char **argv, long t)
 {
 	t = ft_atoi(argv[1]);
