@@ -6,11 +6,11 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:25:30 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 20:57:07 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:59:27 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef	PHILO_H
+#ifndef PHILO_H
 # define PHILO_H
 
 # include <stdlib.h>	/* malloc, free */
@@ -83,8 +83,8 @@ void	*handle_single_philo(void *ptr);
 void	destroy_fork_mutexes(t_args *args, int fork_count);
 void	cleanup_on_philo_failure(t_args *args);
 void	cleanup_on_meal_failure(t_args *args, t_philo *philos, int meal_count);
-void	cleanup_on_thread_failure(t_args *args, t_philo *philos, int thread_count);
+void	cleanup_on_thread_failure(t_args *args, t_philo *philos,
+			int thread_count);
 void	cleanup_resources(t_args *args, t_philo *philos);
-
 
 #endif

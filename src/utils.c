@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 19:59:52 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 20:59:29 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:57:56 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 /* return value:  Millisecond clock per subject timing/logging needs */
 long	get_current_time(void)
 {
-	struct	timeval	tv;
+	struct timeval	tv;
 
 	gettimeofday(&tv, NULL);
 	return (tv.tv_sec * 1000L + tv.tv_usec / 1000);
@@ -98,7 +98,7 @@ int	check_overflow_and_save_args(t_args *a, int argc, char **argv, long t)
 	{
 		t = ft_atoi(argv[5]);
 		if (t <= 0 || t > INT_MAX)
-			return(print_error("invalid number_must_eat"), 0);
+			return (print_error("invalid number_must_eat"), 0);
 		a->number_must_eat = (int)t;
 	}
 	return (1);

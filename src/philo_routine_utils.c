@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:07 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 22:22:06 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:56:13 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ void	sleep_until(t_args *args, long target_time_ms)
 	}
 }
 
-/* Left-then-right works because left/right pointers are assigned asymmetrically */
+/* Left-then-right works because left/right pointers are assigned asymmetrically
+ */
 void	take_forks(t_philo *philo)
 {
 	pthread_mutex_lock(philo->left_fork);

@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:14:26 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 22:30:40 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:58:34 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,13 +49,9 @@ void	print_died_philo(t_args *args)
 	long	ts_ms;
 
 	usleep(1000);
-	// if (args->all_eaten)
-	// 	return ;
-	// pthread_mutex_lock(&args->print_mutex);
 	ts_ms = get_current_time() - args->start_time;
 	if (!args->all_eaten)
 		printf("%ld %d %s\n", ts_ms, args->died_philo, "died");
-	// pthread_mutex_unlock(&args->print_mutex);
 }
 
 void	print_state(t_philo *philo, const char *state)
@@ -78,7 +74,7 @@ void	print_state(t_philo *philo, const char *state)
 		while (state[len])
 			buffer[pos++] = state[len++];
 		buffer[pos++] = '\n';
-		write(STDOUT_FILENO, buffer, pos);;
+		write (STDOUT_FILENO, buffer, pos);
 		pthread_mutex_unlock(&philo->args->print_mutex);
 	}
 }

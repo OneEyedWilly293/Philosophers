@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 21:16:01 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 22:48:33 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:53:16 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	init_args(t_args *a, int argc, char **argv, int i)
 	}
 	if (pthread_mutex_init(&a->print_mutex, NULL))
 	{
-		destroy_fork_mutexes(a,a->philo_num);
+		destroy_fork_mutexes(a, a->philo_num);
 		free(a->forks);
 		print_error("failed to initilaize print mutex");
 		return (0);
@@ -74,7 +74,8 @@ static int	start_philo_threads(t_args *a, t_philo *ph, int i)
 	a->start_time = get_current_time();
 	if (a->philo_num == 1)
 	{
-		if ((pthread_create(&ph[i].thread, NULL, handle_single_philo, &ph[i])) != 0)
+		if ((pthread_create(&ph[i].thread, NULL, handle_single_philo, &ph[i]))
+			!= 0)
 		{
 			cleanup_on_thread_failure(a, ph, i);
 			return (0);
@@ -84,7 +85,8 @@ static int	start_philo_threads(t_args *a, t_philo *ph, int i)
 	{
 		while (i < a->philo_num)
 		{
-			if ((pthread_create(&ph[i].thread, NULL, t_philo_routine, &ph[i])) != 0)
+			if ((pthread_create(&ph[i].thread, NULL, t_philo_routine, &ph[i]))
+				!= 0)
 			{
 				cleanup_on_thread_failure(a, ph, i);
 				return (0);

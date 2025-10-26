@@ -6,7 +6,7 @@
 /*   By: jgueon <jgueon@student.hive.fi>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 22:26:56 by jgueon            #+#    #+#             */
-/*   Updated: 2025/10/24 22:48:54 by jgueon           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:48:15 by jgueon           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	destroy_fork_mutexes(t_args *args, int fork_count)
 	while (i < fork_count)
 	{
 		pthread_mutex_destroy(&args->forks[i]);
-		// i++;
+		i++;
 	}
 }
 
@@ -44,6 +44,7 @@ void	cleanup_on_meal_failure(t_args *a, t_philo *p, int meal_count)
 			pthread_mutex_destroy(&p[i].meal_mutex);
 		i++;
 	}
+	pthread_mutex_destroy(&a->print_mutex);
 	free(p);
 	free(a->forks);
 	print_error("failed to initialize meal mutex");
