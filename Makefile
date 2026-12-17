@@ -19,9 +19,8 @@ SRCS := $(SRCS_PATH)/main.c \
 
 OBJS := $(SRCS:$(SRCS_PATH)/%.c=$(OBJS_PATH)/%.o)
 
-#add -lpthread or -pthread if not on school pc
 $(NAME) : $(OBJS)
-		$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+		$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -pthread
 
 $(OBJS_PATH)/%.o : $(SRCS_PATH)/%.c
 	@mkdir -p $(OBJS_PATH)
