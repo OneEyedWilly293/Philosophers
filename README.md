@@ -2,6 +2,8 @@
 
 The dining philosophers problem in C, solved with threads and mutexes. A Hive Helsinki (42 network) project.
 
+![Demo: five philosophers eat three meals each, then with less time one of four dies at 312 ms](docs/demo.gif)
+
 A number of philosophers sit at a round table with one fork between each pair. To eat, a philosopher needs both forks next to them. They eat, sleep and think in a loop, and if one goes too long without eating, they die and the simulation stops. The job is to keep everyone alive without deadlocks or data races.
 
 ## Build and run
